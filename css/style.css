@@ -122,7 +122,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .about-text { color: var(--muted); font-size: 1.05rem; margin-top: 1.2rem; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.2rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; }
 .stat { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem; }
 .stat strong { display: block; font-family: var(--display); font-size: 2rem; color: var(--gold); line-height: 1.2; }
 .stat span { color: var(--muted); font-size: .85rem; }
@@ -186,7 +186,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
   .nav.open .burger span:first-child { transform: translateY(3.75px) rotate(45deg); }
   .nav.open .burger span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
   .nav.open { background: rgba(5, 8, 22, .97); }
-  .stats { grid-template-columns: 1fr 1fr 1fr; gap: .6rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .stat { padding: .8rem; }
   .stat strong { font-size: 1.5rem; }
   .g-grid { grid-template-columns: 1fr; }
