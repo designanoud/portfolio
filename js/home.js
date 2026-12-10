@@ -4,12 +4,14 @@ function renderUX() {
   const list = document.getElementById("ux-list");
   list.innerHTML = PROJECTS.filter((p) => p.type === "ux")
     .map((p) => {
-      const media = p.cover ? `<div class="media" style="background-image:url('${esc(p.cover)}')"></div>` : `<div class="media empty"></div>`;
+      const media = p.showcase
+        ? `<div class="media device-media">${devicesHTML(p.showcase)}</div>`
+        : p.cover ? `<div class="media" style="background-image:url('${esc(p.cover)}')"></div>` : `<div class="media empty"></div>`;
       const tag = p.soon ? "div" : "a";
       return `<${tag} class="ux-card reveal" ${p.soon ? "" : `href="${projectUrl(p)}"`}>
         ${media.replace("</div>", p.soon ? `<span class="badge">${t("card.soon")}</span></div>` : "</div>")}
         <div class="body">
-          <span class="eyebrow">${esc(p.year)}</span>
+          ${p.year ? `<span class="eyebrow">${esc(p.year)}</span>` : ""}
           <h3>${esc(L(p.title))}</h3>
           <p>${esc(L(p.summary))}</p>
           <div class="chips">${(p.tags || []).map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>

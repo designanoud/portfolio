@@ -79,3 +79,12 @@ document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().
 
 const ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+
+// ---------- Device mockups (laptop + phone with auto-scroll) ----------
+function devicesHTML(sc) {
+  if (!sc) return "";
+  return `<div class="devices">
+    <div class="laptop"><div class="screen" style="background-image:url('${esc(sc.desktop)}')"></div><div class="base"></div></div>
+    ${sc.mobile ? `<div class="phone"><div class="screen" style="background-image:url('${esc(sc.mobile)}')"></div></div>` : ""}
+  </div>`;
+}

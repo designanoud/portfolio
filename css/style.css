@@ -168,6 +168,21 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .cs-next h3 { font-size: clamp(1.8rem, 5vw, 3rem); color: #fff; transition: color .25s; }
 .cs-next:hover h3 { color: var(--gold); }
 
+/* ---------- Device mockups ---------- */
+.devices { position: relative; width: 100%; aspect-ratio: 16 / 10.5; direction: ltr; }
+.devices .screen { background-color: #fff; background-repeat: no-repeat; background-size: 100% auto; background-position: 50% 0; animation: scrollshot 26s ease-in-out infinite alternate; }
+.laptop { position: absolute; left: 4%; top: 4%; width: 78%; }
+.laptop .screen { aspect-ratio: 16 / 10; border: clamp(5px, 1.1vw, 12px) solid #1c1d2e; border-bottom-width: clamp(8px, 1.6vw, 18px); border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px rgba(232,196,132,.25); }
+.laptop .base { height: clamp(8px, 1.4vw, 16px); width: 114%; margin-left: -7%; background: linear-gradient(#d9d6df, #8f8c9c); border-radius: 0 0 16px 16px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.8); }
+.phone { position: absolute; right: 4%; bottom: 2%; width: 23%; }
+.phone .screen { aspect-ratio: 9 / 19.5; border: clamp(4px, .8vw, 9px) solid #1c1d2e; border-radius: clamp(16px, 2.6vw, 30px); box-shadow: 0 25px 50px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(232,196,132,.3); animation-delay: -6s; }
+@keyframes scrollshot { 0%, 8% { background-position: 50% 0%; } 92%, 100% { background-position: 50% 100%; } }
+.ux-card .device-media { display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(circle at 40% 40%, rgba(232,196,132,.16), transparent 65%), var(--night-3); }
+.cs-showcase { padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(circle at 40% 35%, rgba(232,196,132,.14), transparent 60%), var(--night-2); }
+.cs-showcase p { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+.cs-gallery-wide { margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
+.cs-gallery-wide img { border-color: var(--line); }
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.in { opacity: 1; transform: none; }

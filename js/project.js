@@ -23,7 +23,8 @@ function renderProject() {
   const sections = (p.sections || [])
     .map((s) => {
       const body = L(s.body);
-      return `<section class="cs-section reveal"><h2>${esc(L(s.title))}</h2><p class="${body ? "" : "empty"}">${esc(body || t("cs.soon"))}</p></section>`;
+      const imgs = (s.images || []).map((src) => `<img class="reveal" src="${esc(src)}" alt="${esc(L(s.title))}" loading="lazy" />`).join("");
+      return `<section class="cs-section reveal"><h2>${esc(L(s.title))}</h2><p class="${body ? "" : "empty"}">${esc(body || t("cs.soon"))}</p></section>${imgs ? `<div class="cs-gallery cs-gallery-wide">${imgs}</div>` : ""}`;
     })
     .join("");
 
@@ -36,7 +37,8 @@ function renderProject() {
       <p class="cs-summary">${esc(L(p.summary))}</p>
       <dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </header>
-    ${p.cover ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${p.showcase ? `<div class="cs-showcase reveal">${devicesHTML(p.showcase)}<p>${t("cs.preview")}</p></div>` : ""}
+    ${p.cover && !p.showcase ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
     ${sections}
     ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery">${gallery}</div></section>` : ""}
     ${next && next !== p ? `<a class="cs-next reveal" href="${projectUrl(next)}"><span>${t("cs.next")}</span><h3>${esc(L(next.title))}</h3></a>` : ""}
