@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عنود | Graphic & UX/UI Designer</title>
+  <meta name="description" content="عنود — مصممة جرافيك وتجربة واجهة المستخدم. أخلق دهشة من زاويتي السرية." />
+  <meta property="og:title" content="عنود | Graphic & UX/UI Designer" />
+  <meta property="og:image" content="assets/img/sky.jpg" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23e8c484'>✦</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"><canvas id="stars"></canvas></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand"><svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span data-i18n="hero.name">عنود</span></a>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav-links">
+        <a href="#ux" data-i18n="nav.ux">UX/UI</a>
+        <a href="#work" data-i18n="nav.work">الأعمال</a>
+        <a href="#about" data-i18n="nav.about">عنّي</a>
+        <button class="lang" id="lang">EN</button>
+        <a href="#contact" class="btn btn-sm" data-i18n="nav.contact">تواصلي معي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner reveal">
+        <div class="avatar"><img src="assets/img/avatar.png" alt="" /></div>
+        <h1 class="hello"><span data-i18n="hero.hello">أهلاً.. أنا</span> <span class="name" data-i18n="hero.name">عنود</span></h1>
+        <p class="role" data-i18n="hero.role">Graphic Design | UX/UI Designer</p>
+        <p class="tagline" data-i18n="hero.tagline">أخلق دهشة من زاويتي السرية</p>
+        <p class="intro" data-i18n="hero.intro"></p>
+        <div class="cta">
+          <a href="#ux" class="btn" data-i18n="hero.cta1">شوف أعمالي</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">تواصل معي</a>
+        </div>
+      </div>
+      <span class="scroll-hint" aria-hidden="true"></span>
+    </section>
+
+    <!-- UX/UI featured -->
+    <section id="ux" class="section">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow" data-i18n="ux.eyebrow">دراسات حالة</span>
+          <h2 class="sec-title" data-i18n="ux.title">تصميم تجربة وواجهة المستخدم</h2>
+          <p class="sec-sub" data-i18n="ux.sub"></p>
+        </div>
+        <div class="ux-list" id="ux-list"></div>
+      </div>
+    </section>
+
+    <!-- Graphic work -->
+    <section id="work" class="section">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow" data-i18n="work.eyebrow">مختارات</span>
+          <h2 class="sec-title" data-i18n="work.title">التصميم الجرافيكي</h2>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="g-grid" id="g-grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">عنّي</span>
+          <h2 class="sec-title" data-i18n="about.title">رحلتي في التصميم</h2>
+          <p class="about-text" data-i18n="about.body"></p>
+          <div class="stats">
+            <div class="stat"><strong>+7</strong><span data-i18n="stat.years"></span></div>
+            <div class="stat"><strong>+20</strong><span data-i18n="stat.brands"></span></div>
+            <div class="stat"><strong>✦</strong><span data-i18n="stat.diploma"></span></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3 class="side-title" data-i18n="journey.title">المحطات</h3>
+          <ul class="timeline" id="timeline"></ul>
+          <div class="skills">
+            <h3 class="side-title" data-i18n="skills.title">المهارات والأدوات</h3>
+            <div class="chips" id="skills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <h2 class="sec-title" data-i18n="contact.title">عندك فكرة؟</h2>
+          <p class="sec-sub" data-i18n="contact.sub"></p>
+          <div class="cta">
+            <a class="btn" id="mail" data-i18n="contact.email">راسلني بالإيميل</a>
+            <a class="btn btn-ghost" id="wa" target="_blank" rel="noopener" data-i18n="contact.whatsapp">واتساب</a>
+          </div>
+          <div class="socials" id="socials"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span class="year"></span> <span data-i18n="hero.name">عنود</span> · <span data-i18n="footer.rights"></span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

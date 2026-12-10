@@ -1,0 +1,47 @@
+function renderProject() {
+  const slug = new URLSearchParams(location.search).get("p");
+  const list = PROJECTS.filter((p) => !p.soon);
+  const i = list.findIndex((p) => p.slug === slug);
+  const p = list[i];
+  const root = document.getElementById("cs");
+
+  if (!p) {
+    location.replace("index.html#work");
+    return;
+  }
+  document.title = `${L(p.title)} | ${t("hero.name")}`;
+  const next = list[(i + 1) % list.length];
+  const back = p.type === "ux" ? "index.html#ux" : "index.html#work";
+
+  const meta = [
+    ["cs.client", L(p.client)],
+    ["cs.category", L(CATEGORIES[p.category])],
+    ["cs.year", p.year],
+    ["cs.role", L(p.role)],
+  ].filter(([, v]) => v);
+
+  const sections = (p.sections || [])
+    .map((s) => {
+      const body = L(s.body);
+      return `<section class="cs-section reveal"><h2>${esc(L(s.title))}</h2><p class="${body ? "" : "empty"}">${esc(body || t("cs.soon"))}</p></section>`;
+    })
+    .join("");
+
+  const gallery = (p.gallery || []).map((src) => `<img class="reveal" src="${esc(src)}" alt="${esc(L(p.title))}" loading="lazy" />`).join("");
+
+  root.innerHTML = `
+    <header class="cs-hero reveal">
+      <a class="back" href="${back}">${ARROW} ${t("cs.back")}</a>
+      <h1 class="cs-title">${esc(L(p.title))}</h1>
+      <p class="cs-summary">${esc(L(p.summary))}</p>
+      <dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    </header>
+    ${p.cover ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${sections}
+    ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery">${gallery}</div></section>` : ""}
+    ${next && next !== p ? `<a class="cs-next reveal" href="${projectUrl(next)}"><span>${t("cs.next")}</span><h3>${esc(L(next.title))}</h3></a>` : ""}
+  `;
+}
+
+renderHooks.push(renderProject);
+applyLang();
