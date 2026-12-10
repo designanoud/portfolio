@@ -1,6 +1,7 @@
 // ---------- Language ----------
 const params = new URLSearchParams(location.search);
-let LANG = params.get("lang") || localStorage.getItem("lang") || "ar";
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let LANG = params.get("lang") || store.get("lang") || "ar";
 if (!I18N[LANG]) LANG = "ar";
 
 const t = (key) => I18N[LANG][key] ?? key;
@@ -19,7 +20,7 @@ function applyLang() {
 }
 document.getElementById("lang")?.addEventListener("click", () => {
   LANG = LANG === "ar" ? "en" : "ar";
-  localStorage.setItem("lang", LANG);
+  store.set("lang", LANG);
   applyLang();
 });
 
