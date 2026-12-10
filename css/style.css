@@ -104,8 +104,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 
 /* ---------- Graphic grid ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
-.filters button { font: inherit; font-size: .92rem; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: .2s; }
-.filters button:hover { color: var(--gold); border-color: var(--gold-soft); }
+.filters button { font: inherit; font-size: .92rem; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--gold); cursor: pointer; transition: .2s; }
+.filters button:hover { background: rgba(232, 196, 132, .12); }
 .filters button.active { background: var(--gold); color: var(--night); border-color: var(--gold); }
 .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(1rem, 2.5vw, 1.6rem); }
 .g-card { display: block; position: relative; border-radius: var(--r); overflow: hidden; background: var(--cream); border: 1px solid var(--gold-soft); transition: transform .4s, box-shadow .4s; }
