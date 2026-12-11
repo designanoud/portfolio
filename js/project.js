@@ -31,7 +31,8 @@ function renderProject() {
     .map((s) => {
       const body = L(s.body);
       const imgs = (s.images || []).map((src) => `<img class="reveal" src="${esc(src)}" alt="${esc(L(s.title))}" loading="lazy" />`).join("");
-      return `<section class="cs-section reveal"><h2>${esc(L(s.title))}</h2><p class="${body ? "" : "empty"}">${esc(body || t("cs.soon"))}</p></section>${imgs ? `<div class="cs-gallery cs-gallery-wide">${imgs}</div>` : ""}`;
+      const text = body ? `<p>${esc(body)}</p>` : imgs ? "" : `<p class="empty">${esc(t("cs.soon"))}</p>`;
+      return `<section class="cs-section reveal${text ? "" : " no-text"}"><h2>${esc(L(s.title))}</h2>${text}</section>${imgs ? `<div class="cs-gallery cs-gallery-wide">${imgs}</div>` : ""}`;
     })
     .join("");
 
@@ -46,7 +47,8 @@ function renderProject() {
       <dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </header>
     ${p.showcase ? `<div class="cs-showcase reveal">${devicesHTML(p.showcase)}<p>${t("cs.preview")}</p></div>` : ""}
-    ${p.cover && !p.showcase && !p.hideCover ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${p.heroImage ? `<div class="cs-hero-img reveal"><img src="${esc(p.heroImage)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${p.cover && !p.showcase && !p.hideCover && !p.heroImage ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
     ${sections}
     ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery${p.gridStyle === "posts" ? " posts" : ""}" style="--cols:${postCols(p)}">${gallery}</div>${stories ? `<div class="cs-gallery stories" style="--cols:${Math.min(p.stories.length, 6)}">${stories}</div>` : ""}</section>` : ""}
     ${next && next !== p ? `<a class="cs-next reveal" href="${projectUrl(next)}"><span>${t("cs.next")}</span><h3>${esc(L(next.title))}</h3></a>` : ""}
