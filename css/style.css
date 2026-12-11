@@ -67,8 +67,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; background: var(--night); }
 .hello { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 5rem); color: #fff; }
 .hello .name { color: var(--gold); position: relative; }
-.role { color: var(--gold-soft); letter-spacing: .04em; margin-top: .3rem; font-size: clamp(.9rem, 2vw, 1.05rem); direction: ltr; }
-.tagline { display: inline-block; font-family: var(--serif); font-size: clamp(1.1rem, 2.6vw, 1.5rem); color: var(--gold); margin-top: 1.6rem; padding: .3rem 1.6rem; border: 1px solid var(--line); border-radius: 50%; }
+.role { color: #fff; font-weight: 600; margin-top: .6rem; font-size: clamp(1.15rem, 2.8vw, 1.6rem); }
+[dir="ltr"] .role { letter-spacing: .02em; }
+.tagline { display: inline-block; font-family: var(--serif); font-size: clamp(.9rem, 1.8vw, 1.1rem); color: var(--gold); margin-top: 1.2rem; padding: .25rem 1.3rem; border: 1px solid var(--line); border-radius: 50%; }
 .intro { color: var(--muted); max-width: 60ch; margin: 1.6rem auto 0; font-size: clamp(.98rem, 2vw, 1.1rem); }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2.2rem; }
 .scroll-hint { position: absolute; bottom: 2rem; inset-inline: 0; margin: auto; width: 24px; height: 40px; border: 1.5px solid var(--gold-soft); border-radius: 20px; }
@@ -246,3 +247,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .cs-gallery.trio { grid-template-columns: 1fr 1fr; align-items: center; }
 .cs-gallery.trio img:first-child { grid-column: 1 / -1; }
 @media (max-width: 640px) { .cs-gallery.trio { gap: .7rem; } }
+/* images side by side in one row */
+.cs-gallery.row { grid-template-columns: repeat(var(--n, 3), 1fr); align-items: center; }
+.cs-gallery.row img { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 640px) { .cs-gallery.row { gap: .5rem; } }
+.cs-gallery-wide:has(> img:only-child) { max-width: 900px; margin-inline: auto; }

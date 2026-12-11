@@ -32,7 +32,7 @@ function renderProject() {
       const body = L(s.body);
       const imgs = (s.images || []).map((src) => `<img class="reveal" src="${esc(src)}" alt="${esc(L(s.title))}" loading="lazy" />`).join("");
       const text = body ? `<p>${esc(body)}</p>` : imgs ? "" : `<p class="empty">${esc(t("cs.soon"))}</p>`;
-      return `<section class="cs-section reveal${text ? "" : " no-text"}"><h2>${esc(L(s.title))}</h2>${text}</section>${imgs ? `<div class="cs-gallery cs-gallery-wide${(s.images || []).length === 3 ? " trio" : ""}">${imgs}</div>` : ""}`;
+      return `<section class="cs-section reveal${text ? "" : " no-text"}"><h2>${esc(L(s.title))}</h2>${text}</section>${imgs ? `<div class="cs-gallery cs-gallery-wide${s.layout === "row" ? " row" : (s.images || []).length === 3 ? " trio" : ""}" style="--n:${(s.images || []).length}">${imgs}</div>` : ""}`;
     })
     .join("");
 
