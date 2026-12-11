@@ -180,8 +180,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .ux-card .device-media { display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(circle at 40% 40%, rgba(232,196,132,.16), transparent 65%), var(--night-3); }
 .cs-showcase { padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(circle at 40% 35%, rgba(232,196,132,.14), transparent 60%), var(--night-2); }
 .cs-showcase p { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 1rem; }
-.cs-gallery.posts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.cs-gallery.posts { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); align-items: stretch; }
 .cs-gallery.posts img.tall { grid-row: span 2; height: 100%; object-fit: contain; background: #0b0d22; }
+.cs-gallery.stories { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); margin-top: clamp(1rem, 3vw, 1.6rem); }
 .cs-gallery-wide { margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
 .cs-gallery-wide img { border-color: var(--line); }
 
@@ -207,6 +208,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
   .stat { padding: .8rem; }
   .stat strong { font-size: 1.5rem; }
   .g-grid { grid-template-columns: 1fr; }
+  .cs-gallery.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .cs-gallery.stories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
