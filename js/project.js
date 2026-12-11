@@ -2,7 +2,7 @@ function postCols(p) {
   const g = p.gallery || [];
   if (p.gridStyle !== "posts" || g.some((x) => /story/.test(x))) return 3;
   const n = g.length;
-  return n <= 5 ? n : n % 3 === 0 ? 3 : 4;
+  return n <= 5 ? n : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4;
 }
 
 function renderProject() {
@@ -46,7 +46,7 @@ function renderProject() {
       <dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </header>
     ${p.showcase ? `<div class="cs-showcase reveal">${devicesHTML(p.showcase)}<p>${t("cs.preview")}</p></div>` : ""}
-    ${p.cover && !p.showcase && p.gridStyle !== "posts" ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${p.cover && !p.showcase && !p.hideCover ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
     ${sections}
     ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery${p.gridStyle === "posts" ? " posts" : ""}" style="--cols:${postCols(p)}">${gallery}</div>${stories ? `<div class="cs-gallery stories" style="--cols:${Math.min(p.stories.length, 6)}">${stories}</div>` : ""}</section>` : ""}
     ${next && next !== p ? `<a class="cs-next reveal" href="${projectUrl(next)}"><span>${t("cs.next")}</span><h3>${esc(L(next.title))}</h3></a>` : ""}
