@@ -62,7 +62,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 /* ---------- Hero ---------- */
 .hero { min-height: 100svh; display: grid; place-items: center; text-align: center; position: relative; padding: 110px var(--pad) 160px; overflow: hidden; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: url("../assets/img/sky.jpg") bottom center / cover no-repeat; mask-image: linear-gradient(to top, #000 10%, transparent); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent); opacity: .55; z-index: -1; }
-.hero-inner { max-width: 820px; }
+.hero-inner { max-width: 820px; width: 100%; min-width: 0; }
 .avatar { width: 112px; height: 112px; margin: 0 auto 1.4rem; border-radius: 50%; background: radial-gradient(circle, var(--gold) 0%, var(--gold-soft) 70%); padding: 4px; box-shadow: 0 0 60px -10px rgba(232, 196, 132, .6); }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; background: var(--night); }
 .hello { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 5rem); color: #fff; }
@@ -252,3 +252,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .cs-gallery.row img { aspect-ratio: 1 / 1; object-fit: cover; }
 @media (max-width: 640px) { .cs-gallery.row { gap: .5rem; } }
 .cs-gallery-wide:has(> img:only-child) { max-width: 900px; margin-inline: auto; }
+
+/* ---- Tools marquee (hero) ---- */
+.tools { position: relative; margin: 1.8rem auto .4rem; width: 100%; max-width: min(640px, 100%); contain: inline-size; overflow: hidden; direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.tools-track { display: flex; gap: .7rem; width: max-content; animation: tools-marquee 26s linear infinite; }
+.tools:hover .tools-track { animation-play-state: paused; }
+.tool { display: inline-flex; align-items: center; gap: .55rem; padding: .5rem .95rem .5rem .6rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(21, 23, 46, .7); color: #fff; white-space: nowrap; }
+.tool svg { width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: rgba(255,255,255,.06); color: var(--tc); flex: none; }
+.tool b { font-weight: 500; font-size: .9rem; letter-spacing: .01em; color: rgba(255,255,255,.88); }
+@keyframes tools-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - .35rem)); } }
+@media (prefers-reduced-motion: reduce) { .tools-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .tools-track > [aria-hidden] { display: none; } }
+@media (max-width: 640px) { .tools { margin-top: 1.4rem; } .tool svg { width: 24px; height: 24px; } .tool b { font-size: .82rem; } }
