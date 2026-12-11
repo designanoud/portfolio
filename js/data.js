@@ -122,7 +122,7 @@ const JOURNEY = [
   { year: "2017", ar: "مصممة جرافيك: هويات بصرية ومواد تسويقية لعملاء في مجالات متنوعة", en: "Graphic designer: visual identities and marketing materials for diverse clients" },
   { year: "2024", ar: "تصميم واجهات متاجر إلكترونية على منصتي سلة وزد", en: "UI design for e-commerce stores on Salla and Zid" },
   { year: "2025", ar: "دبلوم UX/UI من أكاديمية أنس للفنون البصرية، بامتياز ومرتبة الشرف الثانية", en: "UX/UI Diploma, Anas Academy of Visual Arts, Distinction with second honors" },
-  { year: "2026", ar: "تصميم جرافيك لعدة عملاء: هويات بصرية، سوشال ميديا، ومطبوعات", en: "Graphic design for multiple clients: visual identities, social media and print" },
+  { year: "2026", ar: "تصميم جرافيك لعدة عملاء: هويات بصرية، سوشال ميديا، وبروفايلات", en: "Graphic design for multiple clients: visual identities, social media and company profiles" },
 ];
 
 const SKILLS = ["UI/UX Design", "User Research", "Wireframing", "Prototyping", "Usability Testing", "Design Thinking", "Brand Identity", "Visual Design", "Figma", "Adobe Illustrator", "Adobe Photoshop"];
