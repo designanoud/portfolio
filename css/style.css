@@ -113,8 +113,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
 .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .about-text { color: var(--muted); font-size: 1.05rem; margin-top: 1.2rem; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; }
-.stat { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem; }
-.stat strong { display: block; font-family: var(--display); font-size: 2rem; color: var(--gold); line-height: 1.2; }
+.stat { border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .35rem; }
+.stat strong { display: block; font-family: var(--display); font-size: 2rem; color: var(--gold); line-height: 1.2; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: .85rem; }
 .timeline { list-style: none; position: relative; padding-inline-start: 1.6rem; margin-top: 1rem; }
 .timeline::before { content: ""; position: absolute; inset-inline-start: 5px; top: .6rem; bottom: .6rem; width: 1px; background: var(--line); }
