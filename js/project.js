@@ -28,7 +28,7 @@ function renderProject() {
     })
     .join("");
 
-  const gallery = (p.gallery || []).map((src) => `<img class="reveal" src="${esc(src)}" alt="${esc(L(p.title))}" loading="lazy" />`).join("");
+  const gallery = (p.gallery || []).map((src) => `<img class="reveal${/story/.test(src) ? " tall" : ""}" src="${esc(src)}" alt="${esc(L(p.title))}" loading="lazy" />`).join("");
 
   root.innerHTML = `
     <header class="cs-hero reveal">
@@ -38,9 +38,9 @@ function renderProject() {
       <dl class="cs-meta">${meta.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </header>
     ${p.showcase ? `<div class="cs-showcase reveal">${devicesHTML(p.showcase)}<p>${t("cs.preview")}</p></div>` : ""}
-    ${p.cover && !p.showcase ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
+    ${p.cover && !p.showcase && p.gridStyle !== "posts" ? `<div class="cs-cover reveal"><img src="${esc(p.cover)}" alt="${esc(L(p.title))}" /></div>` : ""}
     ${sections}
-    ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery">${gallery}</div></section>` : ""}
+    ${gallery ? `<section class="section" style="padding-bottom:0"><span class="eyebrow">${t("cs.gallery")}</span><div class="cs-gallery${p.gridStyle === "posts" ? " posts" : ""}">${gallery}</div></section>` : ""}
     ${next && next !== p ? `<a class="cs-next reveal" href="${projectUrl(next)}"><span>${t("cs.next")}</span><h3>${esc(L(next.title))}</h3></a>` : ""}
   `;
 }
